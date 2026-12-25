@@ -1,0 +1,443 @@
+/* Базовые правила проекта: сохранены для совместимости с исходной версткой. */
+/* Сброс стандартных стилей браузера */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #f3c9a0; overflow-x: hidden; }
+img, video { display: block; max-width: none; }
+img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+p, span { font: inherit; }
+
+/* Расположение, размеры и сетка. 1u = 1px исходного макета шириной 1280;
+   все размеры считаются от ширины окна, поэтому поддерживают масштабирование и media queries. */
+:root { --u: calc(100vw / 1280); }
+
+.screen { position: relative; width: 100vw; overflow: hidden; }
+.screen--1 { height: calc(var(--u) * 800); }
+.screen--2 { height: calc(var(--u) * 1007); }
+.screen--3 { height: calc(var(--u) * 1457); }
+
+/* ---------- Экран ---------- */
+.screen--1, .screen--3 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") 0 0 / 100% calc(var(--u) * 719.617) repeat-y; }
+.screen--2 { background: var(--kraft); }
+
+.layer {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  overflow: hidden;
+}
+
+/* Сетка: поля и промежутки 14u */
+.background     { --x: 0;    --y: 0;   --w: 1280; --h: 719.617; display: none; }
+.fixed-left     { --x: 14;   --y: 14;  --w: 122;  --h: 418; }
+.frog-top       { --x: 150;  --y: 14;  --w: 654;  --h: 282; }
+.water-lillies  { --x: 818;  --y: 14;  --w: 448;  --h: 282; }
+.fixed-right    { --x: 1140; --y: 310; --w: 126;  --h: 402; }
+.orange-waves   { --x: 14;   --y: 446; --w: 195;  --h: 266; }
+.welcome        { --x: 223;  --y: 446; --w: 368;  --h: 266; }
+.frog-eye       { --x: 604;  --y: 446; --w: 522;  --h: 266; }
+.marquee-bg     { --x: 0;    --y: 726; --w: 1280; --h: 60; }
+.marquee        { --x: 0;    --y: 726; --w: 1280; --h: 60; }
+.title          { --x: 166.12; --y: 290.91; --w: 948.517; --h: 137.799; overflow: visible; z-index: 3; }
+.frog-hover     { --x: 150;  --y: 14;  --w: 654;  --h: 282; z-index: 2; }
+
+/* Вырезки из спрайтов: размеры задаются переменными в процентах */
+.screen--2 .crop > img {
+  position: absolute; max-width: none; object-fit: fill;
+  left: var(--cl); top: var(--ct); width: var(--cw); height: var(--ch);
+}
+.tile {
+  position: absolute; overflow: hidden;
+  left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h));
+}
+.marquee3--top    { --x: 0; --y: 30;   --w: 1280; --h: 52; }
+.marquee3--bottom { --x: 0; --y: 1375; --w: 1280; --h: 52; }
+
+/* Размеры/положение лягушек (screen 3): --x, --y0/--y1 — старт и финиш за границами синего блока */
+.frog { width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+.frog--1 { --w: 335; --h: 264; --x: 15; --y0: -300.60; --y1: 476.60; --a: 14deg; --dur: 5.5s; --delay: 0s; }
+.frog--3 { --w: 238; --h: 187; --x: 609; --y0: -209.70; --y1: 462.70; --a: -12deg; --dur: 4.8s; --delay: 2.6s; }
+.frog--4 { --w: 155; --h: 122; --x: 926; --y0: -146.59; --y1: 464.59; --a: 22deg; --dur: 3.2s; --delay: 0.8s; }
+.frog--2 { --w: 267; --h: 210; --x: 342; --y0: -246.11; --y1: 476.11; --a: -18deg; --dur: 4.2s; --delay: 1.4s; }
+
+/* Зоны наведения глаза */
+.eye-zones { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); z-index: 5; }
+.eye-zone { display: block; }
+
+/* Позиции отдельных элементов */
+.p1 { --x:0; --y:160; --w:1280; --h:847; --cl:-12.27%; --ct:-0.01%; --cw:124.53%; --ch:105.8%; }
+.p2 { --x:0; --y:0; --w:1280; --h:160; --cl:0%; --ct:0%; --cw:100%; --ch:449.76%; }
+.p3 { --x:0; --y:0; --w:1280; --h:160; }
+.p4 { --x:15; --y:16; --w:104.711; --h:110.994; --phase:0; }
+.p5 { --x:118.7; --y:16; --w:105.201; --h:111.513; --phase:1; }
+.p6 { --x:222.41; --y:16; --w:105.201; --h:111.513; --phase:2; }
+.p7 { --x:327.15; --y:16; --w:105.201; --h:111.513; --phase:0; }
+.p8 { --x:430.85; --y:16; --w:105.201; --h:111.513; --phase:1; }
+.p9 { --x:534.55; --y:16; --w:105.201; --h:111.513; --phase:2; }
+.p10 { --x:639.3; --y:16; --w:105.201; --h:111.513; --phase:0; }
+.p11 { --x:743; --y:16; --w:105.201; --h:111.513; --phase:1; }
+.p12 { --x:846.7; --y:16; --w:105.201; --h:111.513; --phase:2; }
+.p13 { --x:951.45; --y:16; --w:105.201; --h:111.513; --phase:0; }
+.p14 { --x:1055.15; --y:16; --w:105.201; --h:111.513; --phase:1; }
+.p15 { --x:1158.88; --y:17.01; --w:104.711; --h:110.994; --phase:2; }
+.p16 { --x:13; --y:157; --w:262; --h:850; --cl:0%; --ct:0%; --cw:245.5%; --ch:100%; }
+.p17 { --x:25; --y:189; --w:238; --h:796; }
+.p18 { --x:0; --y:0; --w:238; --h:253; }
+.p19 { --x:5; --y:259; --w:233; --h:268; }
+.p20 { --x:0; --y:543; --w:238; --h:253; }
+.p21 { --x:862; --y:157; --w:402; --h:850; }
+.p22 { --x:0; --y:0; --w:402; --h:850; --cl:0%; --ct:0%; --cw:100%; --ch:100%; }
+.p23 { --x:56; --y:129; --w:256; --h:591; }
+.p24 { --x:41; --y:129; --w:339; --h:591; }
+.p25 { --x:74; --y:129; --w:306; --h:591; }
+.p26 { --x:275; --y:512; --w:572; --h:495; }
+.p27 { --x:0; --y:124; --w:563; --h:257; --cl:-112.43%; --ct:-148.99%; --cw:217.81%; --ch:317.87%; }
+.p28 { --x:0; --y:124; --w:563; --h:257; }
+.p29 { --x:142.5; --y:16.4; --w:278; --h:224.168; --cl:-36.92%; --ct:-252.62%; --cw:320.56%; --ch:360.26%; }
+.p30 { --x:12; --y:0; --w:560; --h:495; --cl:-3.56%; --ct:-5.52%; --cw:202.64%; --ch:152.84%; }
+.p31 { --x:14; --y:82; --w:549; --h:331; --cl:-106.68%; --ct:-10.75%; --cw:206.7%; --ch:228.56%; }
+.p32 { --x:291; --y:157; --w:554; --h:334; }
+.p33 { --x:0; --y:0; --w:554; --h:334; }
+.p34 { --x:-36; --y:-25; --w:626.778; --h:384.158; }
+.p35 { --x:0; --y:0; --w:1280; --h:82; --cl:0%; --ct:0%; --cw:100%; --ch:877.58%; }
+.p36 { --x:0; --y:1375; --w:1280; --h:82; --cl:0%; --ct:0%; --cw:100%; --ch:877.58%; }
+.p37 { --x:0; --y:656; --w:1280; --h:719; }
+.p38 { --x:266; --y:802; --w:718; --h:424; }
+.p39 { --x:0; --y:82; --w:1280; --h:493; --cl:0%; --ct:0%; --cw:100%; --ch:145.97%; }
+.p40 { --x:22; --y:97; --w:1236; --h:440; }
+.p41 { --x:0; --y:0; --w:1236; --h:440; }
+.p42 { --x:-1; --y:575; --w:1282; --h:772; --cl:-0.01%; --ct:-2.07%; --cw:100.02%; --ch:103.89%; }
+.p43 { --x:22; --y:1086; --w:497; --h:239; --cl:0%; --ct:-39.23%; --cw:200.93%; --ch:139.23%; }
+.p44 { --x:803; --y:656; --w:427; --h:198; --cl:-92.12%; --ct:0.1%; --cw:192.04%; --ch:138.08%; }
+.p45 { --x:789; --y:729; --w:454; --h:523.294; }
+.p46 { --x:22; --y:640; --w:413.322; --h:566.342; }
+.p47 { --w:338; --h:520.986; }
+
+
+/* Визуальное оформление, анимации, переходы и интерактивные состояния (только CSS). */
+:root { --font: "Sol Kol", sans-serif; --kraft: #f3c9a0; --navy: #2d3e52; }
+
+.layer > img, .frog-top__bg > img,
+.frog-hover__pose > img, .frog-eye__pose > img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Контейнеры под GIF/видео */
+.layer > video, .water-lillies > video, .orange-waves > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Вырезки из общего листа ---------- */
+.fixed-left > img {
+  position: absolute; height: 149.72%; width: 919.23%; left: -12.82%; top: -3.15%;
+}
+.fixed-right > img {
+  position: absolute; height: 301.13%; width: 1742.91%; left: -641.74%; top: -188.07%;
+}
+
+/* ---------- Верхняя лягушка ---------- */
+.frog-top__bg { position: absolute; inset: 0; }
+
+/* ---------- Верхняя лягушка: два кадра, смена каждые 0.7 с без растворения ---------- */
+.frog-hover { pointer-events: none; }
+.frog-hover__pose {
+  position: absolute;
+  width: calc(var(--u) * 647.721); height: calc(var(--u) * 248.779);
+  left: calc(var(--u) * 6.9); top: calc(var(--u) * 29.1);
+  animation: 1.4s step-end infinite;
+}
+.frog-hover__pose--2 { width: calc(var(--u) * 646); height: calc(var(--u) * 248); left: calc(var(--u) * 10.7); top: calc(var(--u) * 28.6); }
+.frog-hover__pose--1 { animation-name: pose-1; }
+.frog-hover__pose--2 { animation-name: pose-2; }
+@keyframes pose-1 { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pose-2 { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Нижняя лягушка: мгновенная смена кадра по :hover ---------- */
+.frog-eye__pose { position: absolute; inset: 0; overflow: hidden; transition: none; }
+.frog-eye__pose--open { opacity: 1; z-index: 1; }
+.frog-eye__pose--close { opacity: 0; z-index: 2; }
+.frog-eye:hover .frog-eye__pose--close { opacity: 1; }
+
+/* ---------- Welcome_Text: набор по буквам (80 мс на букву), пауза 5 с, повтор ---------- */
+.welcome { overflow: visible; }
+.welcome__text {
+  position: absolute; left: calc(var(--u) * 21); top: calc(var(--u) * -4);
+  width: calc(var(--u) * 360.25); height: calc(var(--u) * 262);
+  font-family: var(--font);
+  font-size: calc(var(--u) * 60.462); line-height: calc(var(--u) * 65.5);
+  color: var(--navy); font-style: normal; font-weight: 400;
+}
+.welcome__line { display: block; white-space: nowrap; height: calc(var(--u) * 65.5); }
+.ch { animation-duration: 7.40s; animation-timing-function: step-end; animation-iteration-count: infinite; opacity: 0; }
+.ch-0 { animation-name: ch-0; }
+.ch-1 { animation-name: ch-1; }
+.ch-2 { animation-name: ch-2; }
+.ch-3 { animation-name: ch-3; }
+.ch-4 { animation-name: ch-4; }
+.ch-5 { animation-name: ch-5; }
+.ch-6 { animation-name: ch-6; }
+.ch-7 { animation-name: ch-7; }
+.ch-8 { animation-name: ch-8; }
+.ch-9 { animation-name: ch-9; }
+.ch-10 { animation-name: ch-10; }
+.ch-11 { animation-name: ch-11; }
+.ch-12 { animation-name: ch-12; }
+.ch-13 { animation-name: ch-13; }
+.ch-14 { animation-name: ch-14; }
+.ch-15 { animation-name: ch-15; }
+.ch-16 { animation-name: ch-16; }
+.ch-17 { animation-name: ch-17; }
+.ch-18 { animation-name: ch-18; }
+.ch-19 { animation-name: ch-19; }
+.ch-20 { animation-name: ch-20; }
+.ch-21 { animation-name: ch-21; }
+.ch-22 { animation-name: ch-22; }
+.ch-23 { animation-name: ch-23; }
+.ch-24 { animation-name: ch-24; }
+.ch-25 { animation-name: ch-25; }
+.ch-26 { animation-name: ch-26; }
+.ch-27 { animation-name: ch-27; }
+.ch-28 { animation-name: ch-28; }
+.ch-29 { animation-name: ch-29; }
+@keyframes ch-0 { 0% { opacity: 0; } 0.0000% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-1 { 0% { opacity: 0; } 1.0811% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-2 { 0% { opacity: 0; } 2.1622% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-3 { 0% { opacity: 0; } 3.2432% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-4 { 0% { opacity: 0; } 4.3243% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-5 { 0% { opacity: 0; } 5.4054% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-6 { 0% { opacity: 0; } 6.4865% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-7 { 0% { opacity: 0; } 7.5676% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-8 { 0% { opacity: 0; } 8.6486% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-9 { 0% { opacity: 0; } 9.7297% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-10 { 0% { opacity: 0; } 10.8108% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-11 { 0% { opacity: 0; } 11.8919% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-12 { 0% { opacity: 0; } 12.9730% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-13 { 0% { opacity: 0; } 14.0541% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-14 { 0% { opacity: 0; } 15.1351% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-15 { 0% { opacity: 0; } 16.2162% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-16 { 0% { opacity: 0; } 17.2973% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-17 { 0% { opacity: 0; } 18.3784% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-18 { 0% { opacity: 0; } 19.4595% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-19 { 0% { opacity: 0; } 20.5405% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-20 { 0% { opacity: 0; } 21.6216% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-21 { 0% { opacity: 0; } 22.7027% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-22 { 0% { opacity: 0; } 23.7838% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-23 { 0% { opacity: 0; } 24.8649% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-24 { 0% { opacity: 0; } 25.9459% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-25 { 0% { opacity: 0; } 27.0270% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-26 { 0% { opacity: 0; } 28.1081% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-27 { 0% { opacity: 0; } 29.1892% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-28 { 0% { opacity: 0; } 30.2703% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-29 { 0% { opacity: 0; } 31.3514% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Бегущая строка ---------- */
+.marquee-bg > img { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--u) * 719.617); object-fit: fill; }
+.marquee { background: transparent; pointer-events: none; }
+.marquee__track {
+  display: flex; width: max-content; height: 100%;
+  animation: marquee 20s linear infinite;
+  will-change: transform;
+}
+.marquee__group { display: flex; flex: none; }
+.marquee__item {
+  flex: none; white-space: nowrap;
+  font-family: var(--font);
+  font-size: calc(var(--u) * 48); line-height: calc(var(--u) * 60);
+  color: var(--navy);
+}
+@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation-duration: 60s; }
+}
+
+/* =====================================================================
+   Экран 2
+   Настройки анимаций — переменные ниже.
+   ===================================================================== */
+.screen--2 {
+  --plate-period: 15s;           /* оборот тарелки */
+  --plate-boost-period: 3.75s;   /* добавка при нажатии: итого ускорение в 5 раз */
+  --tile-step: 0.6s;       /* интервал смены цвета плиток */
+  --bottle-time: 2s;       /* время показа одной бутылки */
+  --flower-angle: 4deg;    /* амплитуда покачивания цветка */
+  --flower-period: 4s;     /* полный цикл покачивания */
+  --eye-rx: calc(var(--u) * 110); /* макс. смещение зрачка по X */
+  --eye-ry: calc(var(--u) * 14);  /* макс. смещение зрачка по Y */
+  overflow: hidden;
+  background: var(--kraft);
+}
+
+.screen--2 .layer > img { display: block; }
+
+/* tiles: три самостоятельных изображения на плитку, мгновенная смена (синяя -> оранжевая -> светлая) */
+.screen--2 .tiles { overflow: visible; }
+.tile__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  visibility: hidden;
+  animation: calc(var(--tile-step) * 3) step-end infinite;
+  animation-delay: calc(var(--tile-step) * var(--phase) * -1);
+}
+.tile__img--blue   { animation-name: tile-blue; }
+.tile__img--orange { animation-name: tile-orange; }
+.tile__img--white  { animation-name: tile-white; }
+@keyframes tile-blue   { 0% { visibility: visible; } 33.333% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes tile-orange { 0% { visibility: hidden; } 33.333% { visibility: visible; } 66.666% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes tile-white  { 0% { visibility: hidden; } 66.666% { visibility: visible; } 100% { visibility: visible; } }
+
+/* plates: базовое вращение + дополнительное (ускорение) пока кнопка мыши/палец нажаты */
+.screen--2 .plates, .screen--2 .plate { overflow: visible; }
+.plate { cursor: pointer; }
+.plate__spin, .plate__boost { position: absolute; inset: 0; }
+.plate__spin { animation: plate-spin var(--plate-period) linear infinite; }
+.plate__boost { animation: plate-spin var(--plate-boost-period) linear infinite; animation-play-state: paused; }
+.plate:active .plate__boost { animation-play-state: running; }
+.plate--ccw .plate__spin, .plate--ccw .plate__boost { animation-direction: reverse; }
+.plate__boost > img { width: 100%; height: 100%; object-fit: fill; }
+@keyframes plate-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* bottles: ровно одна бутылка в каждый момент, мгновенная смена */
+.screen--2 .bottles { overflow: hidden; }
+.bottle { visibility: hidden; animation: 1s step-end infinite; animation-duration: calc(var(--bottle-time) * 3); }
+.bottle > img { width: 100%; height: 100%; object-fit: fill; }
+.bottle--1 { animation-name: bottle-1; }
+.bottle--2 { animation-name: bottle-2; }
+.bottle--3 { animation-name: bottle-3; }
+@keyframes bottle-1 { 0% { visibility: visible; } 33.333% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes bottle-2 { 0% { visibility: hidden; } 33.333% { visibility: visible; } 66.666% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes bottle-3 { 0% { visibility: hidden; } 66.666% { visibility: visible; } 100% { visibility: visible; } }
+
+/* small_flower */
+.screen--2 .small-flower > .layer:first-child > img { width: 100%; height: 100%; object-fit: cover; }
+.small-flower__frame { display: flex; align-items: center; justify-content: center; overflow: visible; }
+.small-flower__itself {
+  flex: none; position: relative;
+  width: calc(var(--u) * 621.58); height: calc(var(--u) * 375.49);
+  transform-origin: 50% 50%;
+  animation: flower-sway var(--flower-period) ease-in-out infinite;
+}
+.small-flower__itself > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(calc(var(--flower-angle) * -1)); }
+  50%      { transform: rotate(var(--flower-angle)); }
+}
+
+/* big_eye: зрачок смещается при наведении на одну из 9 зон; маска по форме белка не даёт выйти за контур */
+.screen--2 .big-eye { overflow: hidden; }
+.eye__window {
+  overflow: hidden;
+  /* CSS clipping works also when index.html is opened locally. */
+  clip-path: polygon(1.5% 49%, 10% 35%, 20% 22%, 30% 13%, 40% 7%, 50% 5%, 60% 8%, 70% 15%, 80% 25%, 90% 37%, 99% 49%, 90% 62%, 80% 73%, 70% 83%, 60% 89%, 50% 92%, 40% 89%, 30% 82%, 20% 73%, 10% 61%);
+}
+.eye__pupil {
+  overflow: hidden;
+  transform: translate(calc(var(--nx, 0) * var(--eye-rx)), calc(var(--ny, 0) * var(--eye-ry)));
+  transition: transform 0.45s ease-out;
+}
+.big-eye:has(.eye-zone--tl:hover) .eye__pupil { --nx: -0.75; --ny: -0.75; }
+.big-eye:has(.eye-zone--t:hover)  .eye__pupil { --nx: 0;     --ny: -1; }
+.big-eye:has(.eye-zone--tr:hover) .eye__pupil { --nx: 0.75;  --ny: -0.75; }
+.big-eye:has(.eye-zone--l:hover)  .eye__pupil { --nx: -1;    --ny: 0; }
+.big-eye:has(.eye-zone--r:hover)  .eye__pupil { --nx: 1;     --ny: 0; }
+.big-eye:has(.eye-zone--bl:hover) .eye__pupil { --nx: -0.75; --ny: 0.75; }
+.big-eye:has(.eye-zone--b:hover)  .eye__pupil { --nx: 0;     --ny: 1; }
+.big-eye:has(.eye-zone--br:hover) .eye__pupil { --nx: 0.75;  --ny: 0.75; }
+
+/* =====================================================================
+   Экран 3
+   Настройки: переменные в .screen--3; параметры лягушек — в layout.css (.frog--N).
+   (всё на CSS).
+   ===================================================================== */
+.screen--3 {
+  --vase-time: 32s;         /* один цикл ленты: 577px / 18px/с */
+  --marquee3-time: 30s;     /* время одного цикла бегущих строк */
+  --fog-shift: 30;          /* амплитуда тумана (px макета) */
+  --fog-time: 4.5s;         /* полный цикл тумана */
+  --flower-sway: 3deg;      /* амплитуда покачивания цветов */
+  --flower-time-1: 6s;
+  --flower-time-2: 5.4s;
+  --flower-delay-2: -2s;
+  overflow: hidden;
+  background: var(--kraft) url("../images/2c78b6e989d93e69.png") 0 0 / 100% calc(var(--u) * 719.617) repeat-y;
+}
+.screen--3 .layer { pointer-events: none; }
+.screen--3 .layer > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.screen--3 .crop > img {
+  position: absolute; max-width: none; object-fit: fill;
+  left: var(--cl); top: var(--ct); width: var(--cw); height: var(--ch);
+}
+
+/* бегущие строки */
+.marquee3__track { display: flex; width: max-content; height: 100%; will-change: transform; animation: marquee3-rtl var(--marquee3-time) linear infinite; }
+.marquee3--bottom .marquee3__track { animation-name: marquee3-ltr; }
+.marquee3__group { display: flex; flex: none; }
+.marquee3__item {
+  flex: none; white-space: nowrap;
+  font-family: var(--font);
+  font-size: calc(var(--u) * 48); line-height: calc(var(--u) * 52);
+  color: var(--navy);
+}
+@keyframes marquee3-rtl { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes marquee3-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* drop_frogs: падение (CSS). Наведение останавливает лягушку, нажатие меняет курсор на grabbing */
+.screen--3 .drop-frogs { overflow: hidden; pointer-events: none; }
+.frog {
+  left: 0; top: 0; overflow: visible; cursor: grab; pointer-events: auto !important;
+  user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform;
+  animation: frog-fall var(--dur) linear var(--delay) infinite backwards;
+}
+.frog:hover { animation-play-state: paused; }
+.frog:active { cursor: grabbing; }
+.frog--flip > img { transform: scaleX(-1); }
+@keyframes frog-fall {
+  from { transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y0))) rotate(var(--a)); }
+  to   { transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y1))) rotate(var(--a)); }
+}
+
+/* окно вазы: маска = прозрачная область вазы */
+.screen--3 .vase-window {
+  pointer-events: auto; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 0 0), url("../images/ad57e16c8d793921.png");
+  mask-image: linear-gradient(#000 0 0), url("../images/ad57e16c8d793921.png");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%, calc(var(--u) * 1282.3) calc(var(--u) * 802);
+  mask-size: 100% 100%, calc(var(--u) * 1282.3) calc(var(--u) * 802);
+  -webkit-mask-position: 0 0, calc(var(--u) * -267.13) calc(var(--u) * -243);
+  mask-position: 0 0, calc(var(--u) * -267.13) calc(var(--u) * -243);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.vase-track { will-change: transform; animation: vase-scroll var(--vase-time) linear infinite; }
+.vase-window:hover .vase-track { animation-play-state: paused; } /* стоп ровно на текущей позиции */
+@keyframes vase-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -577)); } }
+.vase-unit {
+  height: calc(var(--u) * 577);          /* текст 260 + пауза 100 + логотип 117 + пауза */
+  padding-top: calc(var(--u) * 29);
+  display: flex; flex-direction: column; align-items: center;
+}
+.vase-text {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  height: calc(var(--u) * 260); margin-bottom: calc(var(--u) * 100);
+  font-family: var(--font);
+  font-size: calc(var(--u) * 48); line-height: calc(var(--u) * 52); color: var(--navy);
+}
+.vase-text span { display: block; white-space: nowrap; }
+.vase-logo { display: block; width: calc(var(--u) * 160); height: calc(var(--u) * 117); }
+
+/* туман: сдвиг к вазе и обратно */
+.fog { animation: var(--fog-time) ease-in-out infinite; will-change: transform; }
+.fog--1 { animation-name: fog-right; }
+.fog--2 { animation-name: fog-left; }
+@keyframes fog-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(var(--u) * var(--fog-shift))); } }
+@keyframes fog-left  { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(var(--u) * var(--fog-shift) * -1)); } }
+
+/* цветы: покачивание вокруг основания стебля */
+.screen--3 .flower-tilt { overflow: visible; display: flex; align-items: center; justify-content: center; transform: rotate(-8.75deg); }
+.flower { width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); position: relative; will-change: transform; }
+.flower--1 { transform-origin: 61.5% 94%; animation: flower-sway-1 var(--flower-time-1) ease-in-out infinite; }
+.flower--2 { position: absolute; transform-origin: 22% 94.8%; animation: flower-sway-1 var(--flower-time-2) ease-in-out var(--flower-delay-2) infinite; overflow: visible; }
+.screen--3 .flower > img { display: block; width: 100%; height: 100%; }
+@keyframes flower-sway-1 {
+  0%, 100% { transform: rotate(calc(var(--flower-sway) * -1)); }
+  50%      { transform: rotate(var(--flower-sway)); }
+}
