@@ -5,6 +5,8 @@
    Отдельные translate применяются только для кадрирования и анимации. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #f3c9a0; }
+/* Не позволяем мобильному браузеру самовольно увеличивать текст. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { width: 100%; }
 img, video { display: block; max-width: none; }
 img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -243,9 +245,9 @@ p, span { font: inherit; }
 .small-flower { --ss: 1; }
 .big-eye { --es: 1; }
 .vase-window { --vs: 1; --vw: 1282; --vh: 772; }
-.welcome__text { width: 97.894022%; height: 98.496241%; translate: 5.829285% -1.526718%; }
-.frog-hover__pose--1 { width: 99.039908%; height: 88.219504%; place-self: start; translate: 1.065273% 11.697129%; }
-.frog-hover__pose--2 { width: 98.776758%; height: 87.943262%; place-self: start; translate: 1.656347% 11.532258%; }
+.welcome__text { width: 97.894022%; height: 98.496241%; transform: translate(5.829285%, -1.526718%); }
+.frog-hover__pose--1 { width: 99.039908%; height: 88.219504%; place-self: start; transform: translate(1.065273%, 11.697129%); }
+.frog-hover__pose--2 { width: 98.776758%; height: 87.943262%; place-self: start; transform: translate(1.656347%, 11.532258%); }
 .s2-bg { --crop-w: 124.53%; --crop-h: 105.8%; --crop-x: -9.853047%; --crop-y: -0.009452%; }
 .s2-title-bg { --crop-w: 100%; --crop-h: 449.76%; --crop-x: 0%; --crop-y: 0%; }
 .plates-bg { --crop-w: 245.5%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
@@ -581,12 +583,12 @@ p, span { font: inherit; }
 
 .screen--2 .crop > img, .screen--3 .crop > img, .fixed-left > img, .fixed-right > img {
   width: var(--crop-w); height: var(--crop-h); max-width: none;
-  translate: var(--crop-x) var(--crop-y); object-fit: var(--fit, fill);
+  transform: translate(var(--crop-x), var(--crop-y)); object-fit: var(--fit, fill);
 }
 .fixed-left > img, .fixed-right > img { object-fit: cover; }
 
 /* Full HD — 1920 × 1080 */
-@media (min-width: 1700px) and (min-aspect-ratio: 1/1), (1366px <= width < 1700px) and (min-aspect-ratio: 17/10) and (max-aspect-ratio: 19/10) {
+@media (min-width: 1700px) and (min-aspect-ratio: 1/1), (min-width: 1366px) and (max-width: 1699.98px) and (min-aspect-ratio: 17/10) and (max-aspect-ratio: 19/10) {
   .screen--1 {
     --design-width: 1920; --design-height: 1080; grid-template-columns:
       [edge-start ticker-start] 1.041667%
@@ -629,13 +631,13 @@ p, span { font: inherit; }
   .welcome { --fs: 81.623; --lh: 88.425; }
   .marquee { --mfs: 64.8; --mlh: 105.3; --mt: 27.15; }
   .marquee-bg { --mbg: 100%; }
-  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
-  .frog-hover__pose--1 { width: 99.675698%; height: 99.794676%; place-self: start; translate: 0% 0.205746%; }
-  .frog-hover__pose--2 { width: 99.410898%; height: 99.482383%; place-self: start; translate: 0.592593% 0%; }
+  .welcome__text { width: 100%; height: 100%; transform: translate(0%, 0%); }
+  .frog-hover__pose--1 { width: 99.675698%; height: 99.794676%; place-self: start; transform: translate(0%, 0.205746%); }
+  .frog-hover__pose--2 { width: 99.410898%; height: 99.482383%; place-self: start; transform: translate(0.592593%, 0%); }
 }
 
 /* Широкий экран — 1536 × 736 */
-@media (1366px <= width < 1700px) and (min-aspect-ratio: 19/10) {
+@media (min-width: 1366px) and (max-width: 1699.98px) and (min-aspect-ratio: 19/10) {
   .screen--1 {
     --design-width: 1536; --design-height: 736; grid-template-columns:
       [edge-start ticker-start] 1.041667%
@@ -680,13 +682,13 @@ p, span { font: inherit; }
   .welcome { --fs: 55.02; --lh: 59.605; }
   .marquee { --mfs: 48; --mlh: 78; --mt: 20; }
   .marquee-bg { --mbg: 100%; }
-  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
-  .frog-hover__pose--1 { width: 99.675654%; height: 99.795022%; place-self: start; translate: 0% 0.205399%; }
-  .frog-hover__pose--2 { width: 99.410834%; height: 99.482487%; place-self: start; translate: 0.592658% 0%; }
+  .welcome__text { width: 100%; height: 100%; transform: translate(0%, 0%); }
+  .frog-hover__pose--1 { width: 99.675654%; height: 99.795022%; place-self: start; transform: translate(0%, 0.205399%); }
+  .frog-hover__pose--2 { width: 99.410834%; height: 99.482487%; place-self: start; transform: translate(0.592658%, 0%); }
 }
 
 /* Планшет — 768 × 1024 */
-@media (600px <= width < 1024px), (min-width: 1024px) and (max-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 1023.98px), (min-width: 1024px) and (max-aspect-ratio: 1/1) {
   .screen--1 {
     --design-width: 768; --design-height: 1024; grid-template-columns:
       [edge-start ticker-start] 2.083333%
@@ -851,10 +853,10 @@ p, span { font: inherit; }
   .small-flower { --ss: 0.75451; }
   .big-eye { --es: 0.74643; }
   .vase-window { --vs: 0.7; --vw: 897.4; --vh: 540.4; }
-  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
-  .frog-hover__pose--1 { width: 99.675744%; height: 99.794633%; place-self: start; translate: 0% 0.205378%; }
-  .frog-hover__pose--2 { width: 99.410929%; height: 99.482279%; place-self: start; translate: 0.592561% 0%; }
-  .screen--2 .plates-bg > img { --crop-w: 75.669837%; --crop-h: 368.035%; --crop-x: 45.923186%; --crop-y: -36.419091%; width: var(--crop-w); height: var(--crop-h); translate: var(--crop-x) var(--crop-y); transform: rotate(-90deg); transform-origin: 20.153341% 50.004755%; }
+  .welcome__text { width: 100%; height: 100%; transform: translate(0%, 0%); }
+  .frog-hover__pose--1 { width: 99.675744%; height: 99.794633%; place-self: start; transform: translate(0%, 0.205378%); }
+  .frog-hover__pose--2 { width: 99.410929%; height: 99.482279%; place-self: start; transform: translate(0.592561%, 0%); }
+  .screen--2 .plates-bg > img { --crop-w: 75.669837%; --crop-h: 368.035%; --crop-x: 45.923186%; --crop-y: -36.419091%; width: var(--crop-w); height: var(--crop-h); transform: translate(var(--crop-x), var(--crop-y)) rotate(-90deg); transform-origin: 20.153341% 50.004755%; }
   .bottles-bg { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
   .eye-white { --crop-w: 217.81%; --crop-h: 317.87%; --crop-x: -51.618383%; --crop-y: -46.871363%; }
   .eye__pupil { --crop-w: 320.56%; --crop-h: 360.26%; --crop-x: -11.517345%; --crop-y: -70.121579%; }
@@ -873,7 +875,7 @@ p, span { font: inherit; }
 }
 
 /* Телефон — 320 × 568 (плакат длиннее окна) */
-@media (width < 600px) {
+@media (max-width: 599.98px) {
   .screen--1 {
     --design-width: 320; --design-height: 704; grid-template-columns:
       [edge-start ticker-start] 1.483125%
@@ -1038,9 +1040,9 @@ p, span { font: inherit; }
   .small-flower { --ss: 0.54874; }
   .big-eye { --es: 0.54286; }
   .vase-window { --vs: 0.36; --vw: 461.52; --vh: 277.92; }
-  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
-  .frog-hover__pose--1 { width: 99.675562%; height: 99.794612%; place-self: start; translate: 0% 0.205811%; }
-  .frog-hover__pose--2 { width: 99.410715%; height: 99.482214%; place-self: start; translate: 0.592778% 0%; }
+  .welcome__text { width: 100%; height: 100%; transform: translate(0%, 0%); }
+  .frog-hover__pose--1 { width: 99.675562%; height: 99.794612%; place-self: start; transform: translate(0%, 0.205811%); }
+  .frog-hover__pose--2 { width: 99.410715%; height: 99.482214%; place-self: start; transform: translate(0.592778%, 0%); }
   .plates-bg { --crop-w: 378.340909%; --crop-h: 100.009091%; --crop-x: -6.938187%; --crop-y: 0%; }
   .bottles-bg { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
   .eye-white { --crop-w: 217.81%; --crop-h: 317.87%; --crop-x: -51.618383%; --crop-y: -46.871363%; }
