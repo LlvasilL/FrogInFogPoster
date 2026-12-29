@@ -1,0 +1,8 @@
+/* Оригинальный шрифт плаката — Sol Kol (локальный файл, работает на GitHub Pages) */
+@font-face {
+  font-family: "Sol Kol";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Sol%20Kol/Sol%20Kol.ttf") format("truetype");
+}

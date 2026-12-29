@@ -1,0 +1,1061 @@
+/* BROKEN FOCUS / FROG IN FOG — сеточная вёрстка.
+   Именованные линии Grid обозначают края панелей. Доли треков масштабируются
+   вместе с шириной окна; для планшета и телефона меняется сама композиция.
+   Вложенные сетки используются для слоёв спрайтов, глаза, тарелок и бутылок.
+   Отдельные translate применяются только для кадрирования и анимации. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #f3c9a0; }
+body { width: 100%; }
+img, video { display: block; max-width: none; }
+img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+p, span { font: inherit; }
+:root { --font: "Sol Kol", sans-serif; --kraft: #f3c9a0; --navy: #2d3e52; }
+.screen {
+  display: grid; width: 100%; min-width: 0; overflow: hidden;
+  --page-width: 100vw; /* резерв для браузеров без контейнерных единиц */
+  --ub: calc(var(--page-width) / var(--design-width)); --u: var(--ub);
+  height: calc(var(--u) * var(--design-height));
+  isolation: isolate;
+}
+@supports (width: 1cqw) {
+  body { container-type: inline-size; }
+  .screen { --page-width: 100cqw; }
+}
+.layer { min-width: 0; min-height: 0; overflow: hidden; isolation: isolate; }
+.screen--1, .screen--3 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") 0 0 / 100% calc(var(--u) * 719.617) repeat-y; }
+.screen--2 { background: var(--kraft); }
+/* Слои в одной ячейке: по умолчанию растягиваются на всю ячейку. */
+.frog-top, .frog-hover, .frog-eye, .tile, .plate, .plate__spin,
+.drop-frogs, .eye__window, .small-flower { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.frog-top__bg, .frog-hover__pose, .frog-eye__pose, .tile__img, .plate__spin, .plate__boost,
+.drop-water, .frog { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.plates, .bottles, .big-eye { display: grid; }
+.eye-zones { grid-area: edge-start / edge-start / edge-end / edge-end; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); z-index: 5; }
+.eye-zone { display: block; }
+.title { overflow: visible; z-index: 3; }
+.frog-hover { overflow: visible; z-index: 2; }
+.welcome { overflow: visible; }
+.small-flower__bg, .small-flower__frame { grid-area: 1 / 1; }
+.small-flower__frame { place-self: center; width: 113.137%; height: 115.017%; }
+.vase-img-box { justify-self: center; }
+.fixed-left { grid-area: japanese; }
+.frog-top { grid-area: frog; }
+.frog-hover { grid-area: frog-motion; }
+.water-lillies { grid-area: lotus; }
+.title { grid-area: headline; }
+.fixed-right { grid-area: side-art; }
+.orange-waves { grid-area: orange-water; }
+.welcome { grid-area: welcome; }
+.frog-eye { grid-area: blink; }
+.marquee-bg { grid-area: ticker; }
+.marquee { grid-area: ticker; }
+.s2-bg { grid-area: paper; }
+.s2-title-bg { grid-area: tile-paper; }
+.tiles { grid-area: tiles; }
+.plates-bg { grid-area: plates-paper; }
+.plates { grid-area: plates; }
+.bottles { grid-area: bottles; }
+.big-eye { grid-area: eye; }
+.small-flower { grid-area: flower; }
+.s3-bar-top { grid-area: top-paper; }
+.s3-bar-bottom { grid-area: bottom-paper; }
+.marquee3--top { grid-area: top-ticker; }
+.marquee3--bottom { grid-area: bottom-ticker; }
+.vase-bg { grid-area: vase-paper; }
+.vase-window { grid-area: vase-text; }
+.drop-bg { grid-area: water-paper; }
+.drop-frogs { grid-area: water; }
+.vase-img-box { grid-area: vase; }
+.fog--1 { grid-area: fog-left; }
+.fog--2 { grid-area: fog-right; }
+.flower--2 { grid-area: flower-right; }
+.flower-tilt { grid-area: flower-left; }
+.plate--sun-top { grid-area: sun-first; }
+.plate--frog { grid-area: frog-plate; }
+.plate--sun-bottom { grid-area: sun-last; }
+.bottles-bg { grid-area: bottle-paper; }
+.bottle--1 { grid-area: bottle-first; }
+.bottle--2 { grid-area: bottle-second; }
+.bottle--3 { grid-area: bottle-third; }
+.eye-white { grid-area: eye-white; }
+.eye__window { grid-area: eye-white; }
+.eye-flower { grid-area: eye-art; }
+.eye-lid { grid-area: eye-lid; }
+.eye__pupil { grid-area: pupil; }
+
+/* Десктоп: основной макет MacBook 1280 × 800. */
+.screen--1 {
+  --design-width: 1280; --design-height: 800; grid-template-columns:
+    [edge-start ticker-start] 1.09375%
+    [japanese-start orange-water-start] 9.53125%
+    [japanese-end] 1.09375%
+    [frog-start frog-motion-start] 1.259375%
+    [headline-start] 3.35%
+    [orange-water-end] 1.09375%
+    [welcome-start] 28.75%
+    [welcome-end] 1.015625%
+    [blink-start] 15.625%
+    [frog-end frog-motion-end] 1.09375%
+    [lotus-start] 23.174766%
+    [headline-end] 0.887734%
+    [blink-end] 1.09375%
+    [side-art-start] 9.84375%
+    [lotus-end side-art-end] 1.09375%
+    [edge-end ticker-end];
+  grid-template-rows:
+    [edge-start] 1.75%
+    [japanese-start frog-start frog-motion-start lotus-start] 34.61375%
+    [headline-start] 0.63625%
+    [frog-end frog-motion-end lotus-end] 1.75%
+    [side-art-start] 14.838625%
+    [headline-end] 0.411375%
+    [japanese-end] 1.75%
+    [orange-water-start welcome-start blink-start] 33.25%
+    [side-art-end orange-water-end welcome-end blink-end] 1.75%
+    [ticker-start] 7.5%
+    [ticker-end] 1.75%
+    [edge-end];
+}
+.screen--2 {
+  --design-width: 1280; --design-height: 1007; grid-template-columns:
+    [edge-start paper-start tile-paper-start] 1.015625%
+    [tiles-start plates-paper-start] 0.9375%
+    [plates-start] 18.59375%
+    [plates-end] 0.9375%
+    [plates-paper-end eye-start] 1.25%
+    [flower-start] 43.28125%
+    [flower-end] 0.15625%
+    [eye-end] 1.171875%
+    [bottles-start] 31.40625%
+    [tiles-end bottles-end] 1.25%
+    [edge-end paper-end tile-paper-end];
+  grid-template-rows:
+    [edge-start tile-paper-start] 0.887786%
+    [tiles-start] 12.601787%
+    [tiles-end] 2.101291%
+    [plates-paper-start bottles-start flower-start] 0.297915%
+    [paper-start tile-paper-end] 2.879841%
+    [plates-start] 29.99007%
+    [flower-end] 2.085402%
+    [eye-start] 46.971202%
+    [plates-end] 2.184707%
+    [edge-end paper-end plates-paper-end bottles-end eye-end];
+}
+.screen--3 {
+  --design-width: 1280; --design-height: 1457; grid-template-columns:
+    [edge-start top-paper-start bottom-paper-start top-ticker-start bottom-ticker-start vase-paper-start water-paper-start vase-start] 1.71875%
+    [water-start fog-left-start flower-left-start] 19.0625%
+    [vase-text-start] 13.228281%
+    [flower-left-end] 6.537344%
+    [fog-left-end] 21.09375%
+    [flower-right-start] 1.09375%
+    [fog-right-start] 14.140625%
+    [vase-text-end] 19.21875%
+    [fog-right-end] 1.015625%
+    [flower-right-end] 1.171875%
+    [water-end] 1.71875%
+    [edge-end top-paper-end bottom-paper-end top-ticker-end bottom-ticker-end vase-paper-end water-paper-end vase-end];
+  grid-template-rows:
+    [edge-start top-paper-start] 2.059025%
+    [top-ticker-start] 3.568977%
+    [top-paper-end top-ticker-end water-paper-start] 1.029513%
+    [water-start] 30.199039%
+    [water-end] 2.608099%
+    [water-paper-end vase-start] 4.461222%
+    [flower-left-start] 1.098147%
+    [vase-paper-start fog-right-start] 5.010295%
+    [flower-right-start] 5.010295%
+    [vase-text-start] 3.568977%
+    [fog-right-end] 15.92313%
+    [fog-left-start] 8.259574%
+    [flower-left-end] 1.349211%
+    [vase-text-end] 1.804667%
+    [flower-right-end] 4.990117%
+    [fog-left-end] 1.509952%
+    [vase-end] 1.921757%
+    [bottom-paper-start bottom-ticker-start vase-paper-end] 3.568977%
+    [bottom-ticker-end] 2.059025%
+    [edge-end bottom-paper-end];
+}
+.vase-img-box { width: 100.15625%; }
+.plates {
+  grid-template-columns:
+    [edge-start sun-first-start sun-last-start] 2.10084%
+    [frog-plate-start] 97.89916%
+    [edge-end sun-first-end frog-plate-end sun-last-end];
+  grid-template-rows:
+    [edge-start sun-first-start] 31.78392%
+    [sun-first-end] 0.753769%
+    [frog-plate-start] 33.668342%
+    [frog-plate-end] 2.01005%
+    [sun-last-start] 31.78392%
+    [edge-end sun-last-end];
+}
+.bottles {
+  grid-template-columns:
+    [edge-start bottle-paper-start] 10.199005%
+    [bottle-second-start] 3.731343%
+    [bottle-first-start] 4.477612%
+    [bottle-third-start] 59.20398%
+    [bottle-first-end] 16.915423%
+    [bottle-second-end bottle-third-end] 5.472637%
+    [edge-end bottle-paper-end];
+  grid-template-rows:
+    [edge-start bottle-paper-start] 15.176471%
+    [bottle-first-start bottle-second-start bottle-third-start] 69.529412%
+    [bottle-first-end bottle-second-end bottle-third-end] 15.294118%
+    [edge-end bottle-paper-end];
+}
+.big-eye {
+  grid-template-columns:
+    [edge-start eye-white-start] 2.097902%
+    [eye-art-start] 0.34965%
+    [eye-lid-start] 95.979021%
+    [eye-white-end eye-lid-end] 1.573427%
+    [edge-end eye-art-end];
+  grid-template-rows:
+    [edge-start eye-art-start] 16.565657%
+    [eye-lid-start] 8.484848%
+    [eye-white-start] 51.919192%
+    [eye-white-end] 6.464646%
+    [eye-lid-end] 16.565657%
+    [edge-end eye-art-end];
+}
+.eye__window {
+  grid-template-columns:
+    [edge-start] 25.310835%
+    [pupil-start] 49.37833%
+    [pupil-end] 25.310835%
+    [edge-end];
+  grid-template-rows:
+    [edge-start] 6.381323%
+    [pupil-start] 87.224903%
+    [pupil-end] 6.393774%
+    [edge-end];
+}
+.welcome { --fs: 60.462; --lh: 65.5; }
+.marquee { --mfs: 48; --mlh: 60; --mt: 0; }
+.marquee-bg { --mbg: calc(var(--u) * 719.617); }
+.marquee3--top { --mfs: 48; --mlh: 52; --mt: 0; }
+.marquee3--bottom { --mfs: 48; --mlh: 52; --mt: 0; }
+.tiles { --cols: 10; }
+
+.small-flower { --ss: 1; }
+.big-eye { --es: 1; }
+.vase-window { --vs: 1; --vw: 1282; --vh: 772; }
+.welcome__text { width: 97.894022%; height: 98.496241%; translate: 5.829285% -1.526718%; }
+.frog-hover__pose--1 { width: 99.039908%; height: 88.219504%; place-self: start; translate: 1.065273% 11.697129%; }
+.frog-hover__pose--2 { width: 98.776758%; height: 87.943262%; place-self: start; translate: 1.656347% 11.532258%; }
+.s2-bg { --crop-w: 124.53%; --crop-h: 105.8%; --crop-x: -9.853047%; --crop-y: -0.009452%; }
+.s2-title-bg { --crop-w: 100%; --crop-h: 449.76%; --crop-x: 0%; --crop-y: 0%; }
+.plates-bg { --crop-w: 245.5%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
+.bottles-bg { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
+.eye-white { --crop-w: 217.81%; --crop-h: 317.87%; --crop-x: -51.618383%; --crop-y: -46.871363%; }
+.eye__pupil { --crop-w: 320.56%; --crop-h: 360.26%; --crop-x: -11.517345%; --crop-y: -70.121579%; }
+.eye-flower { --crop-w: 202.64%; --crop-h: 152.84%; --crop-x: -1.75681%; --crop-y: -3.61162%; }
+.eye-lid { --crop-w: 206.7%; --crop-h: 228.56%; --crop-x: -51.61103%; --crop-y: -4.70336%; }
+.s3-bar-top { --crop-w: 100%; --crop-h: 877.58%; --crop-x: 0%; --crop-y: 0%; }
+.s3-bar-bottom { --crop-w: 100%; --crop-h: 877.58%; --crop-x: 0%; --crop-y: 0%; }
+.drop-bg { --crop-w: 100%; --crop-h: 145.97%; --crop-x: 0%; --crop-y: 0%; }
+.vase-img-box { --crop-w: 100.02%; --crop-h: 103.89%; --crop-x: -0.009998%; --crop-y: -1.992492%; }
+.fog--1 { --crop-w: 200.93%; --crop-h: 139.23%; --crop-x: 0%; --crop-y: -28.176399%; }
+.fog--2 { --crop-w: 192.04%; --crop-h: 138.08%; --crop-x: -47.969173%; --crop-y: 0.072422%; }
+.frog--1 { --sprite-w: 335; --sprite-h: 264; --swim-x: 15; --fall-start: -300.60; --fall-end: 476.60; --a: 14deg; --dur: 5.5s; --delay: 0s; }
+.frog--2 { --sprite-w: 267; --sprite-h: 210; --swim-x: 342; --fall-start: -246.11; --fall-end: 476.11; --a: -18deg; --dur: 4.2s; --delay: 1.4s; }
+.frog--3 { --sprite-w: 238; --sprite-h: 187; --swim-x: 609; --fall-start: -209.70; --fall-end: 462.70; --a: -12deg; --dur: 4.8s; --delay: 2.6s; }
+.frog--4 { --sprite-w: 155; --sprite-h: 122; --swim-x: 926; --fall-start: -146.59; --fall-end: 464.59; --a: 22deg; --dur: 3.2s; --delay: 0.8s; }
+.flower-tilt > .flower--1 { width: 81.776436%; height: 91.991412%; }
+
+/* Кадрирование исходных листов текстур. Проценты относятся к размеру самого изображения. */
+.fixed-left { --crop-w: 919.23%; --crop-h: 149.72%; --crop-x: -1.394646%; --crop-y: -2.103927%; }
+.fixed-right { --crop-w: 1742.91%; --crop-h: 301.13%; --crop-x: -36.820031%; --crop-y: -62.454754%; }
+/* Визуальное оформление, анимации, переходы и интерактивные состояния (только CSS). */
+.layer > img, .frog-top__bg > img,
+.frog-hover__pose > img, .frog-eye__pose > img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Видеопостеры — кадры из тех же MP4; видны до старта или при блокировке autoplay. */
+.water-lillies { background: url("../images/lotus_water_hd_poster.jpg") center / cover no-repeat; }
+.orange-waves { background: url("../images/orange_water_hd_poster.jpg") center / cover no-repeat; }
+.drop-water { background: url("../images/blue_water_hd_poster.jpg") center / cover no-repeat; }
+/* Контейнеры под видео */
+.layer > video, .water-lillies > video, .orange-waves > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Верхняя лягушка: два кадра, смена каждые 0.7 с без растворения ---------- */
+.frog-hover { pointer-events: none; }
+.frog-hover__pose {
+  animation: 1.4s step-end infinite;
+}
+.frog-hover__pose--1 { animation-name: pose-1; }
+.frog-hover__pose--2 { animation-name: pose-2; }
+@keyframes pose-1 { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pose-2 { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Нижняя лягушка: мгновенная смена кадра по :hover ---------- */
+.frog-eye__pose { overflow: hidden; transition: none; }
+.frog-eye__pose--open { opacity: 1; z-index: 1; }
+.frog-eye__pose--close { opacity: 0; z-index: 2; }
+.frog-eye:hover .frog-eye__pose--close { opacity: 1; }
+
+/* ---------- Welcome_Text: набор по буквам (80 мс на букву), пауза 5 с, повтор ---------- */
+.welcome__text {
+  font-family: var(--font);
+  font-size: calc(var(--u) * var(--fs)); line-height: calc(var(--u) * var(--lh));
+  color: var(--navy); font-style: normal; font-weight: 400;
+}
+.welcome__line { display: block; white-space: nowrap; height: calc(var(--u) * var(--lh)); }
+.ch { animation-duration: 7.40s; animation-timing-function: step-end; animation-iteration-count: infinite; opacity: 0; }
+.ch-0 { animation-name: ch-0; }
+.ch-1 { animation-name: ch-1; }
+.ch-2 { animation-name: ch-2; }
+.ch-3 { animation-name: ch-3; }
+.ch-4 { animation-name: ch-4; }
+.ch-5 { animation-name: ch-5; }
+.ch-6 { animation-name: ch-6; }
+.ch-7 { animation-name: ch-7; }
+.ch-8 { animation-name: ch-8; }
+.ch-9 { animation-name: ch-9; }
+.ch-10 { animation-name: ch-10; }
+.ch-11 { animation-name: ch-11; }
+.ch-12 { animation-name: ch-12; }
+.ch-13 { animation-name: ch-13; }
+.ch-14 { animation-name: ch-14; }
+.ch-15 { animation-name: ch-15; }
+.ch-16 { animation-name: ch-16; }
+.ch-17 { animation-name: ch-17; }
+.ch-18 { animation-name: ch-18; }
+.ch-19 { animation-name: ch-19; }
+.ch-20 { animation-name: ch-20; }
+.ch-21 { animation-name: ch-21; }
+.ch-22 { animation-name: ch-22; }
+.ch-23 { animation-name: ch-23; }
+.ch-24 { animation-name: ch-24; }
+.ch-25 { animation-name: ch-25; }
+.ch-26 { animation-name: ch-26; }
+.ch-27 { animation-name: ch-27; }
+.ch-28 { animation-name: ch-28; }
+.ch-29 { animation-name: ch-29; }
+@keyframes ch-0 { 0% { opacity: 0; } 0.0000% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-1 { 0% { opacity: 0; } 1.0811% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-2 { 0% { opacity: 0; } 2.1622% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-3 { 0% { opacity: 0; } 3.2432% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-4 { 0% { opacity: 0; } 4.3243% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-5 { 0% { opacity: 0; } 5.4054% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-6 { 0% { opacity: 0; } 6.4865% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-7 { 0% { opacity: 0; } 7.5676% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-8 { 0% { opacity: 0; } 8.6486% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-9 { 0% { opacity: 0; } 9.7297% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-10 { 0% { opacity: 0; } 10.8108% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-11 { 0% { opacity: 0; } 11.8919% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-12 { 0% { opacity: 0; } 12.9730% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-13 { 0% { opacity: 0; } 14.0541% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-14 { 0% { opacity: 0; } 15.1351% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-15 { 0% { opacity: 0; } 16.2162% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-16 { 0% { opacity: 0; } 17.2973% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-17 { 0% { opacity: 0; } 18.3784% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-18 { 0% { opacity: 0; } 19.4595% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-19 { 0% { opacity: 0; } 20.5405% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-20 { 0% { opacity: 0; } 21.6216% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-21 { 0% { opacity: 0; } 22.7027% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-22 { 0% { opacity: 0; } 23.7838% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-23 { 0% { opacity: 0; } 24.8649% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-24 { 0% { opacity: 0; } 25.9459% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-25 { 0% { opacity: 0; } 27.0270% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-26 { 0% { opacity: 0; } 28.1081% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-27 { 0% { opacity: 0; } 29.1892% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-28 { 0% { opacity: 0; } 30.2703% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ch-29 { 0% { opacity: 0; } 31.3514% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Бегущая строка ---------- */
+.marquee-bg > img { width: 100%; height: var(--mbg, 100%); object-fit: cover; }
+.marquee { background: transparent; pointer-events: none; }
+.marquee__track {
+  display: flex; width: max-content; height: 100%; padding-top: calc(var(--u) * var(--mt));
+  animation: marquee 20s linear infinite;
+  will-change: transform;
+}
+.marquee__group { display: flex; flex: none; }
+.marquee__item {
+  flex: none; white-space: nowrap;
+  font-family: var(--font);
+  font-size: calc(var(--u) * var(--mfs)); line-height: calc(var(--u) * var(--mlh));
+  color: var(--navy);
+}
+@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation-duration: 60s; }
+}
+
+/* =====================================================================
+   Экран 2
+   Настройки анимаций — переменные ниже.
+   ===================================================================== */
+.screen--2 {
+  --plate-period: 15s;           /* оборот тарелки */
+  --plate-boost-period: 3.75s;   /* добавка при нажатии: итого ускорение в 5 раз */
+  --tile-step: 0.6s;       /* интервал смены цвета плиток */
+  --bottle-time: 2s;       /* время показа одной бутылки */
+  --flower-angle: 4deg;    /* амплитуда покачивания цветка */
+  --flower-period: 4s;     /* полный цикл покачивания */
+  overflow: hidden;
+}
+
+
+/* tiles: три самостоятельных изображения на плитку, мгновенная смена (синяя -> оранжевая -> светлая) */
+.screen--2 .tiles { overflow: visible; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-content: start; }
+.tile { width: 100%; aspect-ratio: 126 / 127; overflow: hidden; }
+.tile:nth-child(3n+1) { --phase: 0; }  /* синяя   */
+.tile:nth-child(3n+2) { --phase: 2; }  /* светлая */
+.tile:nth-child(3n+3) { --phase: 1; }  /* оранжевая */
+.tile__img {
+  width: 100%; height: 100%; object-fit: contain;
+  visibility: hidden;
+  animation: calc(var(--tile-step) * 3) step-end infinite;
+  animation-delay: calc(var(--tile-step) * var(--phase) * -1);
+}
+.tile__img--blue   { animation-name: tile-blue; }
+.tile__img--orange { animation-name: tile-orange; }
+.tile__img--white  { animation-name: tile-white; }
+@keyframes tile-blue   { 0% { visibility: visible; } 33.333% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes tile-orange { 0% { visibility: hidden; } 33.333% { visibility: visible; } 66.666% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes tile-white  { 0% { visibility: hidden; } 66.666% { visibility: visible; } 100% { visibility: visible; } }
+
+/* plates: базовое вращение + дополнительное (ускорение) пока кнопка мыши/палец нажаты */
+.screen--2 .plates, .screen--2 .plate { overflow: visible; }
+.plate { cursor: pointer; }
+
+.plate__spin { animation: plate-spin var(--plate-period) linear infinite; }
+.plate__boost { animation: plate-spin var(--plate-boost-period) linear infinite; animation-play-state: paused; }
+.plate:active .plate__boost { animation-play-state: running; }
+.plate--ccw .plate__spin, .plate--ccw .plate__boost { animation-direction: reverse; }
+.plate__boost > img { width: 100%; height: 100%; object-fit: fill; }
+@keyframes plate-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* bottles: ровно одна бутылка в каждый момент, мгновенная смена */
+.screen--2 .bottles { overflow: hidden; }
+.bottle { visibility: hidden; animation: 1s step-end infinite; animation-duration: calc(var(--bottle-time) * 3); }
+.bottle > img { width: 100%; height: 100%; object-fit: fill; }
+.bottle--1 { animation-name: bottle-1; }
+.bottle--2 { animation-name: bottle-2; }
+.bottle--3 { animation-name: bottle-3; }
+@keyframes bottle-1 { 0% { visibility: visible; } 33.333% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes bottle-2 { 0% { visibility: hidden; } 33.333% { visibility: visible; } 66.666% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes bottle-3 { 0% { visibility: hidden; } 66.666% { visibility: visible; } 100% { visibility: visible; } }
+
+/* Масштаб шрифта и анимаций внутри глаза и цветка. */
+.small-flower > * { --u: calc(var(--ub) * var(--ss)); }
+.big-eye > *     { --u: calc(var(--ub) * var(--es)); --eye-rx: calc(var(--u) * 110); --eye-ry: calc(var(--u) * 14); } /* макс. смещение зрачка */
+
+/* small_flower */
+.screen--2 .small-flower > .layer:first-child > img { width: 100%; height: 100%; object-fit: cover; }
+.small-flower__frame { display: flex; align-items: center; justify-content: center; overflow: visible; }
+.small-flower__itself {
+  flex: none; 
+  width: calc(var(--u) * 621.58); height: calc(var(--u) * 375.49);
+  transform-origin: 50% 50%;
+  animation: flower-sway var(--flower-period) ease-in-out infinite;
+}
+.small-flower__itself > img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(calc(var(--flower-angle) * -1)); }
+  50%      { transform: rotate(var(--flower-angle)); }
+}
+
+/* big_eye: зрачок смещается при наведении на одну из 9 зон; маска по форме белка не даёт выйти за контур */
+.screen--2 .big-eye { overflow: hidden; }
+.eye__window {
+  overflow: hidden;
+  /* CSS clipping works also when index.html is opened locally. */
+  clip-path: polygon(1.5% 49%, 10% 35%, 20% 22%, 30% 13%, 40% 7%, 50% 5%, 60% 8%, 70% 15%, 80% 25%, 90% 37%, 99% 49%, 90% 62%, 80% 73%, 70% 83%, 60% 89%, 50% 92%, 40% 89%, 30% 82%, 20% 73%, 10% 61%);
+}
+.eye__pupil {
+  overflow: hidden;
+  transform: translate(calc(var(--nx, 0) * var(--eye-rx)), calc(var(--ny, 0) * var(--eye-ry)));
+  transition: transform 0.45s ease-out;
+}
+.big-eye:has(.eye-zone--tl:hover) .eye__pupil { --nx: -0.75; --ny: -0.75; }
+.big-eye:has(.eye-zone--t:hover)  .eye__pupil { --nx: 0;     --ny: -1; }
+.big-eye:has(.eye-zone--tr:hover) .eye__pupil { --nx: 0.75;  --ny: -0.75; }
+.big-eye:has(.eye-zone--l:hover)  .eye__pupil { --nx: -1;    --ny: 0; }
+.big-eye:has(.eye-zone--r:hover)  .eye__pupil { --nx: 1;     --ny: 0; }
+.big-eye:has(.eye-zone--bl:hover) .eye__pupil { --nx: -0.75; --ny: 0.75; }
+.big-eye:has(.eye-zone--b:hover)  .eye__pupil { --nx: 0;     --ny: 1; }
+.big-eye:has(.eye-zone--br:hover) .eye__pupil { --nx: 0.75;  --ny: 0.75; }
+
+/* =====================================================================
+   Экран 3
+   Настройки: переменные в .screen--3; параметры лягушек — в layout.css (.frog--N).
+   (всё на CSS).
+   ===================================================================== */
+.screen--3 {
+  --vase-time: 32s;         /* один цикл ленты: 577px / 18px/с */
+  --marquee3-time: 30s;     /* время одного цикла бегущих строк */
+  --fog-shift: 30;          /* амплитуда тумана (px макета 1280) */
+  --fog-time: 4.5s;         /* полный цикл тумана */
+  --flower-sway: 3deg;      /* амплитуда покачивания цветов */
+  --flower-time-1: 6s;
+  --flower-time-2: 5.4s;
+  --flower-delay-2: -2s;
+  overflow: hidden;
+  background: var(--kraft) url("../images/2c78b6e989d93e69.png") 0 0 / 100% calc(var(--u) * 719.617) repeat-y;
+}
+.screen--3 .layer { pointer-events: none; }
+.screen--3 .layer > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+/* бегущие строки */
+.marquee3__track { display: flex; width: max-content; height: 100%; padding-top: calc(var(--u) * var(--mt)); will-change: transform; animation: marquee3-rtl var(--marquee3-time) linear infinite; }
+.marquee3--bottom .marquee3__track { animation-name: marquee3-ltr; }
+.marquee3__group { display: flex; flex: none; }
+.marquee3__item {
+  flex: none; white-space: nowrap;
+  font-family: var(--font);
+  font-size: calc(var(--u) * var(--mfs)); line-height: calc(var(--u) * var(--mlh));
+  color: var(--navy);
+}
+@keyframes marquee3-rtl { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes marquee3-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* drop_frogs: падение (CSS). Наведение останавливает лягушку, нажатие меняет курсор на grabbing */
+.screen--3 .drop-frogs { overflow: hidden; pointer-events: none; }
+.frog {
+  place-self: start; width: calc(var(--u) * var(--sprite-w)); height: calc(var(--u) * var(--sprite-h)); overflow: visible; cursor: grab; pointer-events: auto !important;
+  user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform;
+  animation: frog-fall var(--dur) linear var(--delay) infinite backwards;
+}
+.frog:hover { animation-play-state: paused; }
+.frog:active { cursor: grabbing; }
+.frog--flip > img { transform: scaleX(-1); }
+@keyframes frog-fall {
+  from { transform: translate(calc(var(--u) * var(--swim-x)), calc(var(--u) * var(--fall-start))) rotate(var(--a)); }
+  to   { transform: translate(calc(var(--u) * var(--swim-x)), calc(var(--u) * var(--fall-end))) rotate(var(--a)); }
+}
+
+/* окно вазы: маска = прозрачная область вазы */
+.screen--3 .vase-window {
+  pointer-events: auto; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 0 0), url("../images/ad57e16c8d793921.png");
+  mask-image: linear-gradient(#000 0 0), url("../images/ad57e16c8d793921.png");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%, calc(var(--u) * var(--vw) * 1.0002) calc(var(--u) * var(--vh) * 1.0389);
+  mask-size: 100% 100%, calc(var(--u) * var(--vw) * 1.0002) calc(var(--u) * var(--vh) * 1.0389);
+  -webkit-mask-position: 0 0, calc(var(--u) * var(--vw) * -0.2081) calc(var(--u) * var(--vh) * -0.3152);
+  mask-position: 0 0, calc(var(--u) * var(--vw) * -0.2081) calc(var(--u) * var(--vh) * -0.3152);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.vase-track { will-change: transform; animation: vase-scroll var(--vase-time) linear infinite; }
+.vase-window:hover .vase-track { animation-play-state: paused; } /* стоп ровно на текущей позиции */
+@keyframes vase-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * var(--vs) * -577)); } }
+.vase-unit {
+  height: calc(var(--u) * var(--vs) * 577);          /* текст 260 + пауза 100 + логотип 117 + пауза */
+  padding-top: calc(var(--u) * var(--vs) * 29);
+  display: flex; flex-direction: column; align-items: center;
+}
+.vase-text {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  height: calc(var(--u) * var(--vs) * 260); margin-bottom: calc(var(--u) * var(--vs) * 100);
+  font-family: var(--font);
+  font-size: calc(var(--u) * var(--vs) * 48); line-height: calc(var(--u) * var(--vs) * 52); color: var(--navy);
+}
+.vase-text span { display: block; white-space: nowrap; }
+.vase-logo { display: block; width: calc(var(--u) * var(--vs) * 160); height: calc(var(--u) * var(--vs) * 117); }
+
+/* туман: сдвиг к вазе и обратно */
+.fog { animation: var(--fog-time) ease-in-out infinite; will-change: transform; }
+.fog--1 { animation-name: fog-right; }
+.fog--2 { animation-name: fog-left; }
+@keyframes fog-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(var(--u) * var(--fog-shift))); } }
+@keyframes fog-left  { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(var(--u) * var(--fog-shift) * -1)); } }
+
+/* цветы: покачивание вокруг основания стебля */
+.screen--3 .flower-tilt { overflow: visible; display: flex; align-items: center; justify-content: center; transform: rotate(-8.75deg); }
+.flower { will-change: transform; }
+.flower--1 { transform-origin: 61.5% 94%; animation: flower-sway-1 var(--flower-time-1) ease-in-out infinite; }
+.flower--2 { transform-origin: 22% 94.8%; animation: flower-sway-1 var(--flower-time-2) ease-in-out var(--flower-delay-2) infinite; overflow: visible; }
+.screen--3 .flower > img { display: block; width: 100%; height: 100%; }
+@keyframes flower-sway-1 {
+  0%, 100% { transform: rotate(calc(var(--flower-sway) * -1)); }
+  50%      { transform: rotate(var(--flower-sway)); }
+}
+
+
+.screen--2 .crop > img, .screen--3 .crop > img, .fixed-left > img, .fixed-right > img {
+  width: var(--crop-w); height: var(--crop-h); max-width: none;
+  translate: var(--crop-x) var(--crop-y); object-fit: var(--fit, fill);
+}
+.fixed-left > img, .fixed-right > img { object-fit: cover; }
+
+/* Full HD — 1920 × 1080 */
+@media (min-width: 1700px) and (min-aspect-ratio: 1/1), (1366px <= width < 1700px) and (min-aspect-ratio: 17/10) and (max-aspect-ratio: 19/10) {
+  .screen--1 {
+    --design-width: 1920; --design-height: 1080; grid-template-columns:
+      [edge-start ticker-start] 1.041667%
+      [japanese-start orange-water-start] 8.555781%
+      [japanese-end] 1.368698%
+      [frog-motion-start] 0.492187%
+      [frog-start] 5.104167%
+      [headline-start] 8.802083%
+      [orange-water-end] 1.5625%
+      [welcome-start] 24.322917%
+      [blink-start] 1.007135%
+      [welcome-end] 4.400052%
+      [frog-motion-end] 0.820625%
+      [frog-end] 1.115937%
+      [lotus-start] 24.661354%
+      [headline-end] 5.682396%
+      [blink-end] 1.21875%
+      [side-art-start] 8.773906%
+      [side-art-end lotus-end] 1.069844%
+      [edge-end ticker-end];
+    grid-template-rows:
+      [edge-start] 1.018519%
+      [japanese-start frog-start lotus-start] 3.5%
+      [frog-motion-start] 31.161296%
+      [frog-motion-end] 0.616481%
+      [headline-start frog-end] 0.092593%
+      [lotus-end] 1.574074%
+      [side-art-start] 15.558241%
+      [headline-end japanese-end] 1.663981%
+      [orange-water-start welcome-start] 0.462963%
+      [blink-start] 31.759259%
+      [orange-water-end] 0.527778%
+      [welcome-end] 0.841204%
+      [side-art-end] 0.121759%
+      [blink-end] 0.824074%
+      [ticker-start] 10.277778%
+      [edge-end ticker-end];
+  }
+  .screen--1 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") center / cover; }
+  .welcome { --fs: 81.623; --lh: 88.425; }
+  .marquee { --mfs: 64.8; --mlh: 105.3; --mt: 27.15; }
+  .marquee-bg { --mbg: 100%; }
+  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
+  .frog-hover__pose--1 { width: 99.675698%; height: 99.794676%; place-self: start; translate: 0% 0.205746%; }
+  .frog-hover__pose--2 { width: 99.410898%; height: 99.482383%; place-self: start; translate: 0.592593% 0%; }
+}
+
+/* Широкий экран — 1536 × 736 */
+@media (1366px <= width < 1700px) and (min-aspect-ratio: 19/10) {
+  .screen--1 {
+    --design-width: 1536; --design-height: 736; grid-template-columns:
+      [edge-start ticker-start] 1.041667%
+      [japanese-start orange-water-start] 7.209049%
+      [japanese-end] 1.165299%
+      [frog-motion-start] 0.414714%
+      [frog-start] 10.677083%
+      [headline-start] 16.015625%
+      [orange-water-end] 1.692708%
+      [welcome-start] 9.698828%
+      [frog-motion-end] 0.691406%
+      [frog-end] 1.002995%
+      [lotus-start] 9.114583%
+      [blink-start] 0.835156%
+      [welcome-end] 17.143359%
+      [headline-end] 13.776693%
+      [blink-end] 1.057292%
+      [side-art-start] 7.392839%
+      [side-art-end lotus-end] 1.070703%
+      [edge-end ticker-end];
+    grid-template-rows:
+      [edge-start] 0.951087%
+      [japanese-start] 0.13587%
+      [frog-start lotus-start] 3.461957%
+      [frog-motion-start] 30.822554%
+      [frog-motion-end] 0.633967%
+      [headline-start frog-end] 0.13587%
+      [lotus-end] 1.494565%
+      [side-art-start] 15.297418%
+      [japanese-end] 0.109783%
+      [headline-end] 1.712364%
+      [orange-water-start welcome-start] 0.543478%
+      [blink-start] 31.38587%
+      [orange-water-end] 0.464674%
+      [welcome-end] 0.747554%
+      [side-art-end] 0.290489%
+      [blink-end] 0.671196%
+      [ticker-start] 11.141304%
+      [edge-end ticker-end];
+  }
+  .screen--1 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") center / cover; }
+  .welcome { --fs: 55.02; --lh: 59.605; }
+  .marquee { --mfs: 48; --mlh: 78; --mt: 20; }
+  .marquee-bg { --mbg: 100%; }
+  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
+  .frog-hover__pose--1 { width: 99.675654%; height: 99.795022%; place-self: start; translate: 0% 0.205399%; }
+  .frog-hover__pose--2 { width: 99.410834%; height: 99.482487%; place-self: start; translate: 0.592658% 0%; }
+}
+
+/* Планшет — 768 × 1024 */
+@media (600px <= width < 1024px), (min-width: 1024px) and (max-aspect-ratio: 1/1) {
+  .screen--1 {
+    --design-width: 768; --design-height: 1024; grid-template-columns:
+      [edge-start ticker-start] 2.083333%
+      [japanese-start headline-start orange-water-start] 1.041667%
+      [welcome-start] 9.375%
+      [japanese-end] 1.191406%
+      [frog-motion-start] 0.891927%
+      [frog-start] 19.401042%
+      [orange-water-end] 2.083333%
+      [lotus-start] 4.583333%
+      [welcome-end] 1.015625%
+      [blink-start] 42.578125%
+      [lotus-end] 2.083333%
+      [side-art-start] 10.164974%
+      [frog-motion-end] 1.423568%
+      [frog-end headline-end blink-end side-art-end] 2.083333%
+      [edge-end ticker-end];
+    grid-template-rows:
+      [edge-start] 1.5625%
+      [japanese-start frog-start] 2.675781%
+      [frog-motion-start] 23.823633%
+      [frog-motion-end] 0.478027%
+      [frog-end japanese-end] 1.147559%
+      [headline-start] 10.441895%
+      [headline-end] 1.472168%
+      [blink-start] 0.195312%
+      [welcome-start] 20.46875%
+      [welcome-end] 0.272266%
+      [blink-end] 1.719922%
+      [lotus-start side-art-start orange-water-start] 28.320312%
+      [lotus-end side-art-end orange-water-end] 1.5625%
+      [ticker-start] 5.859375%
+      [edge-end ticker-end];
+  }
+  .screen--2 {
+    --design-width: 768; --design-height: 977; grid-template-columns:
+      [edge-start] 0.917057%
+      [eye-start] 1.166276%
+      [tiles-start plates-paper-start plates-start flower-start] 54.427083%
+      [eye-end flower-end] 2.083333%
+      [bottles-start] 39.322917%
+      [tiles-end plates-paper-end plates-end bottles-end] 2.083333%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 1.637666%
+      [tiles-start] 7.676561%
+      [tiles-end] 1.535312%
+      [plates-paper-start plates-start] 20.470829%
+      [plates-paper-end plates-end] 1.637666%
+      [bottles-start flower-start] 25.793961%
+      [flower-end] 1.63695%
+      [eye-start] 37.818014%
+      [eye-end] 0.110031%
+      [bottles-end] 1.683009%
+      [edge-end];
+  }
+  .screen--3 {
+    --design-width: 768; --design-height: 1128; grid-template-columns:
+      [edge-start top-paper-start bottom-paper-start top-ticker-start bottom-ticker-start vase-start] 0.520833%
+      [flower-left-start] 0.520833%
+      [fog-left-start] 1.041667%
+      [water-start] 13.808594%
+      [vase-text-start] 11.537891%
+      [flower-left-end] 9.204297%
+      [fog-left-end] 31.72526%
+      [fog-right-start] 1.5625%
+      [flower-right-start] 11.47526%
+      [vase-text-end] 16.519531%
+      [water-end] 1.022135%
+      [fog-right-end] 0.540234%
+      [flower-right-end] 0.520964%
+      [edge-end top-paper-end bottom-paper-end top-ticker-end bottom-ticker-end vase-end];
+    grid-template-rows:
+      [edge-start top-paper-start top-ticker-start] 5.319149%
+      [top-paper-end top-ticker-end] 1.41844%
+      [water-start] 37.234043%
+      [water-end] 1.41844%
+      [vase-start] 3.191489%
+      [fog-right-start] 9.654255%
+      [fog-right-end] 0.452128%
+      [flower-left-start] 0.81117%
+      [vase-text-start] 0.961879%
+      [flower-right-start] 19.060284%
+      [fog-left-start] 4.135284%
+      [flower-right-end] 0.135195%
+      [flower-left-end] 1.999025%
+      [vase-text-end] 5.383865%
+      [fog-left-end] 2.123227%
+      [vase-end] 1.382979%
+      [bottom-paper-start bottom-ticker-start] 5.319149%
+      [edge-end bottom-paper-end bottom-ticker-end];
+  }
+  .vase-img-box { width: 116.848958%; }
+  .plates {
+    grid-template-columns:
+      [edge-start] 8.111413%
+      [sun-first-start] 21.472826%
+      [sun-first-end] 10.497283%
+      [frog-plate-start] 19.845109%
+      [frog-plate-end] 12.668478%
+      [sun-last-start] 21.472826%
+      [sun-last-end] 5.932065%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 8%
+      [sun-first-start frog-plate-start sun-last-start] 84%
+      [sun-first-end frog-plate-end sun-last-end] 8%
+      [edge-end];
+  }
+  .bottles {
+    grid-template-columns:
+      [edge-start bottle-paper-start] 10.198954%
+      [bottle-second-start] 3.731325%
+      [bottle-first-start] 4.477589%
+      [bottle-third-start] 59.203682%
+      [bottle-first-end] 16.915338%
+      [bottle-second-end bottle-third-end] 5.473113%
+      [bottle-paper-end edge-end];
+    grid-template-rows:
+      [edge-start bottle-paper-start] 15.176399%
+      [bottle-first-start bottle-second-start bottle-third-start] 69.529085%
+      [bottle-first-end bottle-second-end bottle-third-end] 15.294516%
+      [bottle-paper-end edge-end];
+  }
+  .big-eye {
+    grid-template-columns:
+      [edge-start eye-white-start] 2.097907%
+      [eye-art-start] 0.349651%
+      [eye-lid-start] 95.979237%
+      [eye-white-end eye-lid-end] 1.573205%
+      [edge-end eye-art-end];
+    grid-template-rows:
+      [edge-start eye-art-start] 16.565695%
+      [eye-lid-start] 8.484868%
+      [eye-white-start] 51.919311%
+      [eye-white-end] 6.464661%
+      [eye-lid-end] 16.565465%
+      [edge-end eye-art-end];
+  }
+  .eye__window {
+    grid-template-columns:
+      [edge-start] 25.310835%
+      [pupil-start] 49.37833%
+      [pupil-end] 25.310835%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 6.381323%
+      [pupil-start] 87.224903%
+      [pupil-end] 6.393774%
+      [edge-end];
+  }
+  .screen--1, .screen--2, .screen--3 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") center / cover; }
+  .s2-bg, .s2-title-bg, .vase-bg, .drop-bg { display: none; }
+  .screen--3 { --fog-shift: 21; }
+  .welcome { --fs: 48.369; --lh: 52.4; }
+  .marquee { --mfs: 28.8; --mlh: 46.8; --mt: 17.4; }
+  .marquee-bg { --mbg: 100%; }
+  .marquee3--top { --mfs: 28.8; --mlh: 46.8; --mt: 17.4; }
+  .marquee3--bottom { --mfs: 28.8; --mlh: 46.8; --mt: 7; }
+  .tiles { --cols: 10; }
+
+  .small-flower { --ss: 0.75451; }
+  .big-eye { --es: 0.74643; }
+  .vase-window { --vs: 0.7; --vw: 897.4; --vh: 540.4; }
+  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
+  .frog-hover__pose--1 { width: 99.675744%; height: 99.794633%; place-self: start; translate: 0% 0.205378%; }
+  .frog-hover__pose--2 { width: 99.410929%; height: 99.482279%; place-self: start; translate: 0.592561% 0%; }
+  .screen--2 .plates-bg > img { --crop-w: 75.669837%; --crop-h: 368.035%; --crop-x: 45.923186%; --crop-y: -36.419091%; width: var(--crop-w); height: var(--crop-h); translate: var(--crop-x) var(--crop-y); transform: rotate(-90deg); transform-origin: 20.153341% 50.004755%; }
+  .bottles-bg { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
+  .eye-white { --crop-w: 217.81%; --crop-h: 317.87%; --crop-x: -51.618383%; --crop-y: -46.871363%; }
+  .eye__pupil { --crop-w: 320.56%; --crop-h: 360.26%; --crop-x: -11.517345%; --crop-y: -70.121579%; }
+  .eye-flower { --crop-w: 202.64%; --crop-h: 152.84%; --crop-x: -1.75681%; --crop-y: -3.61162%; }
+  .eye-lid { --crop-w: 206.7%; --crop-h: 228.56%; --crop-x: -51.61103%; --crop-y: -4.70336%; }
+  .s3-bar-top { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; --fit: cover; }
+  .s3-bar-bottom { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; --fit: cover; }
+  .vase-img-box { --crop-w: 100.02%; --crop-h: 103.89%; --crop-x: -0.009998%; --crop-y: -1.992492%; }
+  .fog--1 { --crop-w: 200.93%; --crop-h: 139.23%; --crop-x: 0%; --crop-y: -28.176399%; }
+  .fog--2 { --crop-w: 192.04%; --crop-h: 138.08%; --crop-x: -47.969173%; --crop-y: 0.072422%; }
+  .frog--1 { --sprite-w: 207.7; --sprite-h: 163.68; --swim-x: 20; --fall-start: -186.37; --fall-end: 442.69; --a: 14deg; --dur: 5.5s; --delay: 0s; }
+  .frog--2 { --sprite-w: 165.54; --sprite-h: 130.2; --swim-x: 150; --fall-start: -152.59; --fall-end: 442.39; --a: -18deg; --dur: 4.2s; --delay: 1.4s; }
+  .frog--3 { --sprite-w: 147.56; --sprite-h: 115.94; --swim-x: 420; --fall-start: -130.01; --fall-end: 434.07; --a: -12deg; --dur: 4.8s; --delay: 2.6s; }
+  .frog--4 { --sprite-w: 96.1; --sprite-h: 75.64; --swim-x: 590; --fall-start: -90.89; --fall-end: 435.25; --a: 22deg; --dur: 3.2s; --delay: 0.8s; }
+  .flower-tilt > .flower--1 { width: 81.776436%; height: 91.991412%; }
+}
+
+/* Телефон — 320 × 568 (плакат длиннее окна) */
+@media (width < 600px) {
+  .screen--1 {
+    --design-width: 320; --design-height: 704; grid-template-columns:
+      [edge-start ticker-start] 1.483125%
+      [frog-motion-start] 1.016875%
+      [japanese-start frog-start headline-start orange-water-start blink-start] 12.5%
+      [japanese-end] 3.125%
+      [welcome-start] 21.875%
+      [orange-water-end] 1.875%
+      [lotus-start] 28.4375%
+      [side-art-start] 4.101562%
+      [welcome-end] 21.463125%
+      [frog-motion-end] 1.622813%
+      [frog-end lotus-end headline-end side-art-end blink-end] 2.5%
+      [edge-end ticker-end];
+    grid-template-rows:
+      [edge-start] 1.136364%
+      [frog-start] 1.848722%
+      [frog-motion-start] 16.459943%
+      [frog-motion-end] 0.29929%
+      [headline-start frog-end] 6.273437%
+      [headline-end] 1.112926%
+      [side-art-start] 0.568182%
+      [japanese-start] 0.284091%
+      [welcome-start] 18.607955%
+      [side-art-end welcome-end] 0.739347%
+      [japanese-end] 1.675426%
+      [blink-start] 21.42983%
+      [blink-end] 1.72358%
+      [lotus-start orange-water-start] 19.886364%
+      [lotus-end orange-water-end] 1.704545%
+      [ticker-start] 6.25%
+      [edge-end ticker-end];
+  }
+  .screen--2 {
+    --design-width: 320; --design-height: 1074; grid-template-columns:
+      [edge-start] 0.464375%
+      [eye-start] 2.035625%
+      [tiles-start plates-paper-start plates-start flower-start] 27.5%
+      [plates-paper-end plates-end] 2.5%
+      [bottles-start] 65%
+      [tiles-end bottles-end eye-end flower-end] 2.5%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 0.744879%
+      [tiles-start] 11.545624%
+      [tiles-end] 1.117318%
+      [flower-start] 17.064991%
+      [flower-end] 1.184544%
+      [eye-start] 25.019926%
+      [eye-end] 1.237058%
+      [plates-paper-start plates-start bottles-start] 40.949814%
+      [bottles-end plates-paper-end plates-end] 1.135847%
+      [edge-end];
+  }
+  .screen--3 {
+    --design-width: 320; --design-height: 706; grid-template-columns:
+      [edge-start top-paper-start bottom-paper-start top-ticker-start bottom-ticker-start vase-start] 0.625%
+      [fog-left-start flower-left-start] 1.875%
+      [water-start] 5.4%
+      [vase-text-start] 23.724375%
+      [flower-left-end] 5.875625%
+      [fog-left-end] 27.8125%
+      [flower-right-start] 4.6875%
+      [fog-right-start] 18.753125%
+      [vase-text-end] 8.746875%
+      [water-end] 1.25%
+      [fog-right-end] 0.6125%
+      [flower-right-end] 0.6375%
+      [edge-end top-paper-end bottom-paper-end top-ticker-end bottom-ticker-end vase-end];
+    grid-template-rows:
+      [edge-start top-paper-start top-ticker-start] 6.232295%
+      [top-paper-end top-ticker-end] 1.699717%
+      [water-start] 42.492918%
+      [water-end] 2.266289%
+      [vase-start] 1.983003%
+      [fog-right-start] 6.042493%
+      [fog-right-end] 3.567989%
+      [vase-text-start] 3.987252%
+      [flower-left-start] 2.124646%
+      [flower-right-start] 12.322946%
+      [fog-left-start] 3.168555%
+      [vase-text-end] 1.636261%
+      [flower-left-end] 0.661331%
+      [flower-right-end] 2.571246%
+      [fog-left-end] 1.299717%
+      [vase-end] 0.719547%
+      [bottom-paper-start bottom-ticker-start] 6.232295%
+      [bottom-paper-end bottom-ticker-end] 0.991501%
+      [edge-end];
+  }
+  .vase-img-box { width: 144.225%; }
+  .plates {
+    grid-template-columns:
+      [edge-start] 6.818182%
+      [sun-first-start sun-last-start] 2.272727%
+      [frog-plate-start] 81.818182%
+      [frog-plate-end] 2.272727%
+      [sun-first-end sun-last-end] 6.818182%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 10.909091%
+      [sun-first-start] 18.361364%
+      [sun-first-end] 11.184091%
+      [frog-plate-start] 18.821591%
+      [frog-plate-end] 11.178409%
+      [sun-last-start] 18.361364%
+      [sun-last-end] 11.184091%
+      [edge-end];
+  }
+  .bottles {
+    grid-template-columns:
+      [edge-start bottle-paper-start] 10.198947%
+      [bottle-second-start] 3.731322%
+      [bottle-first-start] 4.477587%
+      [bottle-third-start] 59.203644%
+      [bottle-first-end] 16.915327%
+      [bottle-second-end bottle-third-end] 5.473173%
+      [bottle-paper-end edge-end];
+    grid-template-rows:
+      [edge-start bottle-paper-start] 15.176384%
+      [bottle-first-start bottle-second-start bottle-third-start] 69.529017%
+      [bottle-first-end bottle-second-end bottle-third-end] 15.294599%
+      [bottle-paper-end edge-end];
+  }
+  .big-eye {
+    grid-template-columns:
+      [edge-start eye-white-start] 2.097915%
+      [eye-art-start] 0.349653%
+      [eye-lid-start] 95.979614%
+      [eye-white-end eye-lid-end] 1.572818%
+      [edge-end eye-art-end];
+    grid-template-rows:
+      [edge-start eye-art-start] 16.565761%
+      [eye-lid-start] 8.484902%
+      [eye-white-start] 51.91952%
+      [eye-white-end] 6.464687%
+      [eye-lid-end] 16.565129%
+      [edge-end eye-art-end];
+  }
+  .eye__window {
+    grid-template-columns:
+      [edge-start] 25.310835%
+      [pupil-start] 49.37833%
+      [pupil-end] 25.310835%
+      [edge-end];
+    grid-template-rows:
+      [edge-start] 6.381323%
+      [pupil-start] 87.224903%
+      [pupil-end] 6.393774%
+      [edge-end];
+  }
+  .screen--1, .screen--2, .screen--3 { background: var(--kraft) url("../images/2c78b6e989d93e69.png") center / cover; }
+  .s2-bg, .s2-title-bg, .vase-bg, .drop-bg { display: none; }
+  .screen--3 { --fog-shift: 11; }
+  .welcome { --fs: 30.231; --lh: 32.75; }
+  .marquee { --mfs: 16; --mlh: 26; --mt: 12; }
+  .marquee-bg { --mbg: 100%; }
+  .marquee3--top { --mfs: 16; --mlh: 26; --mt: 15; }
+  .marquee3--bottom { --mfs: 16; --mlh: 26; --mt: 15; }
+  .tiles { --cols: 5; }
+
+  .small-flower { --ss: 0.54874; }
+  .big-eye { --es: 0.54286; }
+  .vase-window { --vs: 0.36; --vw: 461.52; --vh: 277.92; }
+  .welcome__text { width: 100%; height: 100%; translate: 0% 0%; }
+  .frog-hover__pose--1 { width: 99.675562%; height: 99.794612%; place-self: start; translate: 0% 0.205811%; }
+  .frog-hover__pose--2 { width: 99.410715%; height: 99.482214%; place-self: start; translate: 0.592778% 0%; }
+  .plates-bg { --crop-w: 378.340909%; --crop-h: 100.009091%; --crop-x: -6.938187%; --crop-y: 0%; }
+  .bottles-bg { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; }
+  .eye-white { --crop-w: 217.81%; --crop-h: 317.87%; --crop-x: -51.618383%; --crop-y: -46.871363%; }
+  .eye__pupil { --crop-w: 320.56%; --crop-h: 360.26%; --crop-x: -11.517345%; --crop-y: -70.121579%; }
+  .eye-flower { --crop-w: 202.64%; --crop-h: 152.84%; --crop-x: -1.75681%; --crop-y: -3.61162%; }
+  .eye-lid { --crop-w: 206.7%; --crop-h: 228.56%; --crop-x: -51.61103%; --crop-y: -4.70336%; }
+  .s3-bar-top { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; --fit: cover; }
+  .s3-bar-bottom { --crop-w: 100%; --crop-h: 100%; --crop-x: 0%; --crop-y: 0%; --fit: cover; }
+  .vase-img-box { --crop-w: 100.02%; --crop-h: 103.89%; --crop-x: -0.009998%; --crop-y: -1.992492%; }
+  .fog--1 { --crop-w: 200.93%; --crop-h: 139.23%; --crop-x: 0%; --crop-y: -28.176399%; }
+  .fog--2 { --crop-w: 192.04%; --crop-h: 138.08%; --crop-x: -47.969173%; --crop-y: 0.072422%; }
+  .frog--1 { --sprite-w: 140.7; --sprite-h: 110.88; --swim-x: 6; --fall-start: -126.25; --fall-end: 315.37; --a: 14deg; --dur: 5.5s; --delay: 0s; }
+  .frog--2 { --sprite-w: 112.14; --sprite-h: 88.2; --swim-x: 40; --fall-start: -103.37; --fall-end: 315.17; --a: -18deg; --dur: 4.2s; --delay: 1.4s; }
+  .frog--3 { --sprite-w: 99.96; --sprite-h: 78.54; --swim-x: 170; --fall-start: -88.07; --fall-end: 309.53; --a: -12deg; --dur: 4.8s; --delay: 2.6s; }
+  .frog--4 { --sprite-w: 65.1; --sprite-h: 51.24; --swim-x: 222; --fall-start: -61.57; --fall-end: 310.33; --a: 22deg; --dur: 3.2s; --delay: 0.8s; }
+  .flower-tilt > .flower--1 { width: 81.775842%; height: 91.991731%; }
+  .fixed-right { --crop-w: 841.4%; --crop-h: 300.74%; --crop-x: -36.820775%; --crop-y: -62.452617%; }
+}
